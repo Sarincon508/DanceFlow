@@ -9,7 +9,7 @@ Entorno: Windows, PowerShell, proyecto local. La ejecución se realizó sobre el
 | `npm run typecheck` | `tsc -b`, código de salida 0 | Pasa |
 | `npm run lint` | `eslint .`, código de salida 0 | Pasa |
 | `npm run test` | Vitest: 1 archivo, 5 pruebas aprobadas | Pasa |
-| `npm run build` | Vite 8.4.4 completó el build; PWA `generateSW`, 13 entradas, 33 817,72 KiB | Pasa con advertencia de tamaño |
+| `npm run build` | Vite 8.4.4 completó el build; PWA `generateSW`, 12 entradas, 33 812,21 KiB | Pasa con advertencia de tamaño |
 | `npm run test:e2e` | Playwright Chromium: 2 pruebas de navegación/configuración aprobadas | Pasa |
 | `npm audit --omit=dev` | `found 0 vulnerabilities` | Pasa |
 

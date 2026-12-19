@@ -23,7 +23,7 @@ El repositorio contiene un corte vertical funcional de **Bailando con la Tía**.
 - [x] `npm run typecheck`.
 - [x] `npm run lint`.
 - [x] `npm run test`: 1 archivo y 5 pruebas del motor de movimiento.
-- [x] `npm run build`: build de producción y generación del service worker con 13 entradas de precaché.
+- [x] `npm run build`: build de producción y generación del service worker con 12 entradas de precaché.
 - [x] `npm run test:e2e`: 2 pruebas Playwright aprobadas en Chromium.
 - [x] `npm audit --omit=dev`: 0 vulnerabilidades.
 

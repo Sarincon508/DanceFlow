@@ -8,6 +8,7 @@ export function CameraPanel({ onPose }: { onPose?: (frame: PoseFrame) => void })
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const animationRef = useRef<number>(0)
+  const onPoseRef = useRef(onPose)
   const [status, setStatus] = useState<'idle' | 'loading' | 'active' | 'error'>('idle')
   const [message, setMessage] = useState('La cámara se activa solo cuando tú lo decides.')
 
@@ -21,6 +22,7 @@ export function CameraPanel({ onPose }: { onPose?: (frame: PoseFrame) => void })
     setMessage('Cámara apagada. Nada salió de tu dispositivo.')
   }
 
+  useEffect(() => { onPoseRef.current = onPose }, [onPose])
   useEffect(() => stop, [])
 
   const start = async () => {
@@ -47,7 +49,7 @@ export function CameraPanel({ onPose }: { onPose?: (frame: PoseFrame) => void })
           const result = detector.detectForVideo(video, performance.now())
           if (result.landmarks[0]) {
             drawPose(canvasRef.current, result.landmarks[0])
-            onPose?.({ timestamp: performance.now(), landmarks: result.landmarks[0].map(({ x, y, z, visibility }) => ({ x, y, z, visibility })) })
+            onPoseRef.current?.({ timestamp: performance.now(), landmarks: result.landmarks[0].map(({ x, y, z, visibility }) => ({ x, y, z, visibility })) })
             const visible = result.landmarks[0].filter((point) => (point.visibility ?? 1) > 0.5).length
             setMessage(visible >= 25 ? '¡Ahí estás! Cuerpo visible y análisis activo.' : 'Aléjate un poco: necesito ver más articulaciones.')
           } else {

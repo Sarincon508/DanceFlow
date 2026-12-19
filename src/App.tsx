@@ -79,7 +79,7 @@ function Practice() {
       const detector = await getPoseDetector()
       const frames: PoseFrame[] = []
       const duration = Math.min(video.duration, 60)
-      for (let time = 0; time <= duration; time += 0.4) {
+      for (let time = 0.01; time <= duration; time += 0.4) {
         video.currentTime = time
         await new Promise<void>((resolve) => video.addEventListener('seeked', () => resolve(), { once: true }))
         const detection = detector.detectForVideo(video, performance.now())

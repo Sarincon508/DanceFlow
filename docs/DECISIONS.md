@@ -34,7 +34,7 @@
 
 **Estado:** Implementada y verificada en build  
 **Decisión:** Incluir archivos `wasm` y `task` en los patrones de Workbox y elevar el máximo de precaché a 20 MB por archivo.  
-**Consecuencia:** El build observado generó 13 entradas y 33 817,72 KiB de precaché, incluidos el modelo lite y cuatro archivos del runtime WASM. La disponibilidad offline real aún requiere una prueba manual tras una primera carga correcta.
+**Consecuencia:** El build observado generó 12 entradas y 33 812,21 KiB de precaché, incluidos el modelo lite y cuatro archivos del runtime WASM. La disponibilidad offline real aún requiere una prueba manual tras una primera carga correcta.
 
 ## D-007: Puerta de calidad separada
 
