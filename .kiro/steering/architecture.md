@@ -6,34 +6,47 @@ inclusion: always
 
 ## Current baseline
 
-- React 19, TypeScript, and Vite provide the scaffold.
-- The default scaffold remains in `src/`; no product modules are verified.
-- Installed dependencies suggest React Router, Dexie, Zustand, MediaPipe Tasks Vision, Recharts, Framer Motion, Tailwind CSS, Vitest, Testing Library, Playwright, and PWA support. Installation does not mean integration.
+- React 19, strict TypeScript, Vite, React Router, and Tailwind CSS provide the client application.
+- Dexie is the IndexedDB gateway for local routines and derived sessions.
+- MediaPipe Tasks Vision runs from repository-local model and WASM assets.
+- Pure motion functions own normalization, angles, DTW, reliability, and scoring.
+- `vite-plugin-pwa` builds the manifest and service worker. There is no backend, account, analytics, telemetry, or cloud inference.
 
-## Intended boundaries
+## Current boundaries
 
-Organize future source by feature, with shared platform adapters:
+```text
+src/App.tsx                            route composition and current feature UI
+src/features/camera/CameraPanel.tsx   camera lifecycle and live observation loop
+src/core/computer-vision/             MediaPipe adapter and Canvas drawing
+src/core/motion-engine/               browser-independent motion mathematics
+src/core/storage/                     Dexie schema and local data operations
+src/types/                            shared domain types
+```
 
-- `app`: providers, routes, layout, error boundaries.
-- `features/library`: local reference metadata and media lifecycle.
-- `features/pose`: camera, model loading, landmarks, scoring.
-- `features/practice`: session state machine, cues, summary.
-- `shared`: accessible UI primitives, utilities, domain types.
-- `platform`: IndexedDB, media devices, storage estimates, service worker.
+The current `App.tsx` is larger than the intended steady-state boundary. New work should extract feature components and services incrementally; do not perform a broad refactor unrelated to an acceptance criterion.
 
-Keep domain logic independent from React and browser APIs. Put browser APIs behind narrow adapters so tests can substitute deterministic fakes.
+## Intended evolution
 
-## Data flow
+- `app`: providers, routes, layout, and error boundaries.
+- `features/library`: validated local reference lifecycle.
+- `features/pose`: permission, model, inference, and quality state.
+- `features/practice`: typed session controller, cues, and summary.
+- `shared`: accessible UI primitives, utilities, and domain contracts.
+- `platform`: IndexedDB, media devices, storage estimates, and service worker adapters.
 
-- React components render state and dispatch user intent.
-- Feature services coordinate browser adapters and pure domain functions.
-- Dexie is the intended IndexedDB access layer; Zustand is only for transient client state.
-- Large media blobs remain local and must not be copied unnecessarily.
-- MediaPipe inference runs in-browser. Prefer a worker or throttled loop if main-thread measurements show dropped interaction frames.
+## Data and control flow
+
+- React renders state and dispatches learner intent.
+- Feature services coordinate narrow browser adapters and pure domain functions.
+- Dexie owns durable user data; transient frame sequences stay in memory.
+- Large media Blobs remain local and are not copied unnecessarily.
+- Browser resources have one clear owner and idempotent cleanup.
+- Move inference to a worker only after measurements show main-thread interaction loss.
 
 ## Constraints
 
-- No backend, account, telemetry, or cloud upload in v1 unless a later approved spec changes scope.
-- Routes must support direct loading and recoverable errors.
-- Offline caching must never imply that camera permission, a model, or a reference is available.
-- Add dependencies only for a documented need; use existing platform capabilities first.
+- No backend, remote logging, third-party embeds, account, telemetry, or cloud upload in v1.
+- Validate IndexedDB records, URL values, media metadata, and model output at their boundaries.
+- Direct routes need recoverable Spanish states.
+- Offline caching never proves that permission, a local reference, or a usable camera exists.
+- Add dependencies only for a documented requirement and prefer platform APIs already available.

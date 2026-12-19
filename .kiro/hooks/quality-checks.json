@@ -2,46 +2,62 @@
   "version": "v1",
   "hooks": [
     {
-      "name": "typecheck-after-source-save",
-      "description": "Run the intended TypeScript check after agent source edits.",
+      "name": "lint-typescript-after-agent-save",
+      "description": "Lint only the TypeScript file changed by the agent.",
       "trigger": "PostFileSave",
-      "matcher": "^src/.*\\.(ts|tsx)$",
+      "matcher": "\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npx eslint \"{{filePath}}\""
+      },
+      "timeout": 60,
+      "enabled": true
+    },
+    {
+      "name": "typecheck-after-agent-source-save",
+      "description": "Check strict TypeScript contracts after an agent source or config edit.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(ts|tsx)$",
       "action": {
         "type": "command",
         "command": "npm run typecheck"
       },
-      "timeout": 120
+      "timeout": 120,
+      "enabled": true
     },
     {
-      "name": "lint-after-source-save",
-      "description": "Lint after agent JavaScript or TypeScript source edits.",
+      "name": "validate-kiro-artifacts-after-save",
+      "description": "Validate Kiro structure, traceability, steering, hooks, and Skills after agent edits.",
       "trigger": "PostFileSave",
-      "matcher": "^src/.*\\.(js|jsx|ts|tsx)$",
+      "matcher": "(^|[\\\\/])\\.kiro[\\\\/].*\\.(md|json)$",
       "action": {
         "type": "command",
-        "command": "npm run lint"
+        "command": "npm run check:kiro"
       },
-      "timeout": 120
+      "timeout": 60,
+      "enabled": true
     },
     {
       "name": "test-after-spec-task",
-      "description": "Run the intended automated test suite after a spec task.",
+      "description": "Run deterministic unit tests after a Kiro spec task completes.",
       "trigger": "PostTaskExec",
       "action": {
         "type": "command",
         "command": "npm run test"
       },
-      "timeout": 300
+      "timeout": 300,
+      "enabled": true
     },
     {
       "name": "build-after-spec-task",
-      "description": "Build the production bundle after a spec task.",
+      "description": "Verify the production and PWA build after a Kiro spec task completes.",
       "trigger": "PostTaskExec",
       "action": {
         "type": "command",
         "command": "npm run build"
       },
-      "timeout": 300
+      "timeout": 300,
+      "enabled": true
     }
   ]
 }

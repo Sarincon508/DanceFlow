@@ -25,6 +25,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
+    // Playwright owns browser specs; Vitest runs only the deterministic unit suite.
     exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
     coverage: { provider: 'v8', reporter: ['text', 'html'] },
   },

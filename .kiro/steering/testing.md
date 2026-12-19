@@ -1,26 +1,40 @@
 ---
-inclusion: manual
+inclusion: auto
+name: testing
+description: Automated and manual validation rules for unit, component, storage, camera, browser, PWA, audit, and release work.
 ---
 
 # Testing strategy
 
 ## Layers
 
-- Unit-test pure scoring, timing, validation, state transitions, and migrations with Vitest.
-- Test components and feature flows with Testing Library using behavior and accessible names.
-- Test IndexedDB through an isolated test database; never depend on a developer’s browser data.
+- Unit-test pure scoring, timing, validation, state transitions, and migration transforms with Vitest.
+- Test components with Testing Library through behavior and accessible names.
+- Test IndexedDB through isolated databases; never depend on a developer's browser data.
 - Stub media devices and pose inference with deterministic fixtures. Automated tests must not require a real camera.
-- Use Playwright for critical browser flows: shell navigation, local library, denied permission, practice completion, and offline reload.
+- Use Playwright for critical browser flows, permission fallbacks, persistence, and offline behavior.
+- Keep real-camera/video, device performance, accessibility, and installation checks in an explicit manual matrix.
 
 ## Quality rules
 
-- Each requirement acceptance criterion must map to at least one planned or automated check.
-- Cover success, empty, loading, permission-denied, quota, corrupt-data, and low-confidence states where relevant.
+- Map every acceptance criterion to planned, automated, or manual evidence.
+- Cover success, empty, loading, denied permission, quota, corrupt data, and low-confidence states where relevant.
 - Avoid snapshots for dynamic pose or video output; assert stable state and accessible feedback.
-- Do not hide flaky timing with retries. Control clocks and inference input.
+- Do not mask flaky timing with retries. Control clocks and inference inputs.
+- Never use personal media, captured frames, landmarks, identifiers, or local browser data as fixtures.
+- Leave a task incomplete when its required browser or manual evidence is missing.
 
-## Intended command gate
+## Command gate
 
-Run, in order: `npm run typecheck`, `npm run lint`, `npm run test`, `npm run build`.
+Run the narrowest relevant checks first, then the complete gate before closing a release or audit:
 
-Current truth: `lint` and `build` scripts exist. `typecheck` and `test` scripts do not. No command result is recorded as passing in this documentation set.
+```text
+npm run check:kiro
+npm run typecheck
+npm run lint
+npm run test
+npm run test:e2e
+npm run build
+```
+
+Record exit status, test count, warnings, environment, and untested behavior in the relevant validation document.

@@ -2,10 +2,11 @@
 
 ## Resultados observados en esta sesión
 
-Entorno: Windows, PowerShell, proyecto local. La ejecución se realizó sobre el árbol de trabajo actual; el repositorio aún no tiene un commit base útil para asociar el resultado a un hash.
+Entorno: Windows, PowerShell, Node.js 24.14.1 y Kiro IDE 1.7.61. La puerta se volvió a ejecutar durante la auditoría Kiro sobre cambios sin commit basados en `27c1773`; no debe atribuirse a un hash nuevo hasta que el usuario decida versionarlos.
 
 | Comando | Resultado observado | Estado |
 |---|---|---|
+| `npm run check:kiro` | 5 specs, 8 steering, 5 hooks, 4 Skills y 21 criterios MVP trazados | Pasa |
 | `npm run typecheck` | `tsc -b`, código de salida 0 | Pasa |
 | `npm run lint` | `eslint .`, código de salida 0 | Pasa |
 | `npm run test` | Vitest: 1 archivo, 5 pruebas aprobadas | Pasa |

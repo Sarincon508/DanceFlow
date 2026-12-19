@@ -1,56 +1,86 @@
-# Guía de Kiro
+# Uso de Kiro
 
-## Propósito
+La evidencia detallada de la auditoría está en [`docs/KIRO_AUDIT.md`](./KIRO_AUDIT.md). Este documento explica el flujo cotidiano del repositorio.
 
-Kiro organiza el trabajo mediante steering, specs por función y hooks de calidad. La documentación ahora describe un corte vertical implementado, no un scaffold.
-
-## Estructura
+## Estructura activa
 
 ```text
 .kiro/
-  steering/  criterios de producto, arquitectura, privacidad y pruebas
-  specs/     requisitos, diseño y tareas trazables por función
-  hooks/     automatización de comprobaciones de calidad
-docs/        progreso, validación, decisiones y demo
+  specs/
+    mvp-local-dance-coach/  spec principal y trazabilidad end-to-end
+    app-shell/              backlog detallado de shell y accesibilidad
+    local-library/          backlog detallado de persistencia
+    pose-analysis/          backlog detallado de cámara y MediaPipe
+    practice-flow/          backlog detallado de sesión
+  steering/                 producto, arquitectura, código, UI, pruebas,
+                            privacidad, offline y rendimiento
+  hooks/                    comprobaciones automáticas v1
+  skills/                   React, MediaPipe, comparación y validación
+scripts/
+  validate-kiro.mjs         validación reproducible de artefactos Kiro
 ```
 
-## Specs
+## Spec-driven development
 
-Cada carpeta bajo `.kiro/specs/` contiene:
+1. Usa `mvp-local-dance-coach` para cambios que atraviesan el flujo completo.
+2. Usa el spec detallado correspondiente para errores y criterios especializados.
+3. Cita los identificadores `MVP-REQ-*` en diseño, tareas, pruebas y documentación de validación.
+4. Mantén los checks de `tasks.md` conservadores. Un control visible no demuestra recuperación, accesibilidad, persistencia o cámara real.
+5. Ejecuta `npm run check:kiro` después de modificar `.kiro/`.
 
-1. `requirements.md`: historias y criterios de aceptación.
-2. `design.md`: límites, interfaces, datos, fallos y estrategia de pruebas.
-3. `tasks.md`: lista de ejecución trazable a los requisitos.
+## Steering
 
-Los checks de `tasks.md` se actualizaron de forma conservadora. Se marcaron la implementación observable y la puerta automática que sí pasó. Permanecen pendientes las tareas compuestas que exigen pruebas, estados de recuperación o validación manual todavía inexistentes.
+`product.md`, `architecture.md` y `privacy.md` son contexto permanente. Las reglas de código se cargan por coincidencia de archivo. UI, pruebas, offline y rendimiento se seleccionan por relevancia. Esto reduce contexto permanente sin perder reglas especializadas.
 
-## Hooks y scripts
+## Hooks
 
-`.kiro/hooks/quality-checks.json` define hooks para ejecutar comprobaciones al guardar fuente o completar tareas. Los scripts que usan esos hooks existen actualmente en `package.json`:
+`.kiro/hooks/quality-checks.json` usa el formato standalone `v1`:
 
-- `npm run typecheck`
-- `npm run lint`
-- `npm run test`
-- `npm run build`
+- lint del archivo TypeScript guardado por el agente;
+- typecheck después de cambios TypeScript del agente;
+- validación de specs, steering, hooks y Skills después de cambios en `.kiro`;
+- Vitest y build al completar tareas de spec.
 
-La puerta automática anterior pasó en esta sesión. `test:e2e` también está definido, pero eso no constituye evidencia de pruebas E2E; no se ha documentado una suite aprobada.
+En la auditoría se observaron eventos Kiro `ContextualHookInvoked` completados para `validate-kiro-artifacts-after-save`, `lint-typescript-after-agent-save` y `typecheck-after-agent-source-save`. Los comandos de `PostTaskExec` se probaron directamente; su evento debe validarse al ejecutar la próxima tarea desde el flujo Spec.
 
-## Flujo de mantenimiento
+## Skills
 
-1. Seleccionar un spec y revisar el criterio de aceptación afectado.
-2. Ejecutar una tarea sin ampliar el alcance de forma implícita.
-3. Añadir la prueba adecuada al riesgo: función pura, componente, almacenamiento, integración o E2E.
-4. Ejecutar la puerta de calidad.
-5. Realizar las comprobaciones manuales que no pueda representar la automatización, especialmente cámara, video, accesibilidad y PWA offline.
-6. Actualizar `docs/PROGRESS.md`, `docs/VALIDATION.md` y el `tasks.md` correspondiente con observaciones, no inferencias.
+Las Skills del proyecto son:
 
-## Estado de los specs
+- `/react-feature`
+- `/mediapipe-pose`
+- `/motion-comparison`
+- `/validation-gate`
 
-- **app-shell:** rutas españolas y responsive implementados; faltan pruebas de navegación/accesibilidad y recuperación global.
-- **local-library:** Dexie, importación, listado, reproducción y eliminación implementados; faltan validación previa de decodificación, errores de cuota, confirmación individual y pruebas de persistencia.
-- **pose-analysis:** MediaPipe local, cámara, esqueleto, muestreo y rechazo por fiabilidad implementados; faltan pruebas del ciclo de vida y validación real de dispositivo.
-- **practice-flow:** comparación y persistencia del resultado confiable implementadas; faltan máquina de estados, cuenta atrás, pausa, finalización coordinada y pruebas del flujo.
+Kiro carga metadatos de Skills al iniciar. Tras obtener estos cambios, abre una sesión nueva, confirma que aparecen en **Agent Steering & Skills** y ejecuta cada slash command una vez. Hasta esa comprobación, su descubrimiento queda pendiente.
 
-## Criterio de cierre
+## MCP y Powers
 
-Un spec no está completo solo porque el camino feliz exista. Deben quedar cubiertos sus criterios de aceptación, errores y evidencia de prueba. `docs/VALIDATION.md` es la fuente para distinguir resultados automáticos observados de validación manual pendiente.
+El MVP no necesita MCP ni Powers para ejecutarse. No hay servidores MCP configurados ni Powers instalados. La decisión es intencional: las Skills locales cubren los procedimientos del proyecto sin procesos, autenticación ni servicios externos. Si una tarea futura justifica una integración, debe documentar herramienta, permisos, datos expuestos, instalación y evidencia de conexión antes de habilitarla.
+
+## Agentes y permisos de chat
+
+Para Kiro IDE 1.x:
+
+- **Plan:** arquitectura y análisis sin editar.
+- **Spec / Quick Spec:** requisitos, diseño y tareas.
+- **Bug Fix:** defectos acotados.
+- **Default:** implementación y trabajo general.
+- **Supervised:** cambios sensibles o revisión por archivo/hunk.
+- **Accept file changes:** trabajo acotado con cambios automáticos.
+- **Approve for me:** permisos rutinarios delegados cuando la cuenta lo ofrece.
+
+La sesión auditada usó el agente general (metadato interno histórico `vibe`) y autonomía `Autopilot`, nombre interno anterior a **Accept file changes**. La selección de agente y permisos se hace manualmente en la interfaz y no se versiona en este repositorio.
+
+## Puerta de calidad
+
+```bash
+npm run check:kiro
+npm run typecheck
+npm run lint
+npm run test
+npm run test:e2e
+npm run build
+```
+
+Registra resultados observados y limitaciones en `docs/VALIDATION.md` o `docs/KIRO_AUDIT.md`. No uses la mera existencia de scripts como evidencia de ejecución.

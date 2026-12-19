@@ -1,19 +1,19 @@
 ---
 inclusion: auto
 name: offline-first
-description: Local persistence, caching, installation, connectivity, and offline behavior requirements.
+description: Local persistence, PWA caching, installation, connectivity, and offline behavior requirements.
 ---
 
 # Offline-first
 
-- Core saved-library browsing and previously prepared practice flows should work without a network after required assets are available locally.
-- IndexedDB is the source of truth for user-created local data. Cache Storage is for versioned app/model assets, not mutable domain records.
-- Persist schema versions and implement forward migrations that preserve existing records or fail safely.
-- Write records atomically. Surface quota, eviction, blocked database, and unsupported-browser states in Spanish.
-- Check storage capacity before large imports when the browser exposes estimates. Never promise permanent storage.
-- Model files and app assets need explicit cache versions and a recoverable update path.
-- Show a precise offline state. Distinguish unavailable uncached assets from corrupted local data.
-- Keep destructive cache cleanup separate from deleting the learner’s library.
-- Test first load online, repeat load offline, upgrade, partial cache, quota failure, and local deletion.
+- IndexedDB is the source of truth for user-created routines and sessions. Cache Storage is only for versioned app/model assets.
+- The production service worker currently precaches the app shell, local pose model, and MediaPipe WASM. Do not call this offline-validated until an installed or preview build has passed reload testing without network access.
+- Persist schema versions and add forward migrations before changing stored shapes.
+- Write related records atomically. Surface quota, eviction, blocked database, and unsupported-browser states in Spanish.
+- Check storage capacity before large imports when estimates are available. Never promise permanent storage.
+- Keep model and app cache versions recoverable. A cached model does not imply that camera permission or a local reference is available.
+- Distinguish offline, uncached asset, corrupt local data, denied permission, and unsupported browser.
+- Keep destructive cache cleanup separate from deleting the learner's library.
+- Test first load, repeat offline load, service-worker update, partial cache, quota failure, local deletion, and eviction language.
 
-A dependency on `vite-plugin-pwa` exists, but no service worker, manifest, caching policy, install behavior, or offline flow is currently verified.
+Current evidence proves production packaging and precache-manifest generation only. `docs/VALIDATION.md` records the remaining offline checks.
