@@ -1,0 +1,27 @@
+# Pose analysis implementation plan
+
+- [x] 1. Inspect vision dependencies and source
+  - [x] 1.1 Confirm MediaPipe Tasks Vision is installed
+  - [x] 1.2 Inspect camera, model, inference, drawing, and scoring behavior
+- [x] 2. Specify pose-analysis requirements and design
+  - [x] 2.1 Write EARS criteria for consent, lifecycle, readiness, confidence, and fallback
+  - [x] 2.2 Document adapters, state machine intent, privacy constraints, and test seams
+- [ ] 3. Complete camera consent and cleanup (Requirement 1)
+  - [x] 3.1 Provide Spanish local-processing copy and explicit camera activation
+  - [ ] 3.2 Unit-test media permission outcomes and expose distinct normalized errors
+  - [ ] 3.3 Prove idempotent track and callback cleanup on exit, denial, partial startup, and failure
+  - [ ] 3.4 Provide an explicit analysis-free practice path
+- [ ] 4. Complete model lifecycle and inference (Requirement 2)
+  - [x] 4.1 Load local MediaPipe WASM and `pose_landmarker_lite.task` without cloud inference
+  - [ ] 4.2 Document model source, exact version, license, integrity, and cache policy
+  - [x] 4.3 Implement loading, active, no-person, positioning, stop, and generic failure UI
+  - [ ] 4.4 Add a measured inference cadence, one-in-flight guarantee, offline-specific recovery, retry, stale-frame, and teardown tests
+- [ ] 5. Complete confidence-aware coaching (Requirement 3)
+  - [x] 5.1 Implement pure normalization, angle, spatial, DTW, and reliability measures
+  - [x] 5.2 Suppress unreliable scores and show Spanish no-person, positioning, result, and uncertainty text
+  - [ ] 5.3 Document rationale for the 0.5 visibility, 0.7 coverage, and 0.55 MediaPipe thresholds
+  - [ ] 5.4 Test threshold boundaries, missing landmarks, text alternatives, and absence of body-shape judgments
+- [ ] 6. Complete the quality and device gate
+  - [x] 6.1 Provide the required quality scripts
+  - [x] 6.2 Run `npm run typecheck`, `npm run lint`, `npm run test`, and `npm run build` successfully; five motion tests pass
+  - [ ] 6.3 Complete a documented real-device permission, camera, video, and performance matrix

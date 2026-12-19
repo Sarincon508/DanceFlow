@@ -1,0 +1,27 @@
+# Practice flow implementation plan
+
+- [x] 1. Inspect related implementation
+  - [x] 1.1 Confirm library, MediaPipe, motion, and session persistence are integrated
+  - [x] 1.2 Inspect current setup, capture, comparison, and summary behavior
+- [x] 2. Specify practice-flow requirements and design
+  - [x] 2.1 Write EARS criteria for setup, controls, safe pause, cleanup, and summary
+  - [x] 2.2 Document intended state machine, timing, scoring, persistence, and test seams
+- [ ] 3. Complete session setup (Requirement 1)
+  - [x] 3.1 Resolve the selected local reference by stable ID and prevent analysis without one
+  - [ ] 3.2 Build explicit options for analysis-enabled and analysis-free practice
+  - [ ] 3.3 Implement a ready state and tests for missing reference and configuration
+- [ ] 4. Implement the full session controller (Requirement 2)
+  - [ ] 4.1 Implement typed transitions for ready, countdown, active, paused, completing, and aborted states
+  - [ ] 4.2 Coordinate monotonic timing, reference playback, capture, and observation aggregation
+  - [ ] 4.3 Pause safely on learner action, hidden page, or required-media interruption
+  - [ ] 4.4 Prove idempotent cleanup for timers, playback, camera, and inference
+- [ ] 5. Complete local summary (Requirement 3)
+  - [ ] 5.1 Document rationale for minimum observations and confidence coverage
+  - [x] 5.2 Derive duration and coaching scores and persist only derived session data, never raw camera frames
+  - [x] 5.3 Show an insufficient-data result without persisting an unreliable session
+  - [ ] 5.4 Handle save failure while retaining the in-memory result
+  - [ ] 5.5 Add repeat/library actions and test the complete flow
+- [ ] 6. Complete the quality and full-flow gate
+  - [x] 6.1 Provide the required quality scripts
+  - [x] 6.2 Run `npm run typecheck`, `npm run lint`, `npm run test`, and `npm run build` successfully
+  - [ ] 6.3 Add and run E2E tests; record keyboard, touch, offline, camera/video, and interruption evidence

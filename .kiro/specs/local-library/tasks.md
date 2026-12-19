@@ -1,0 +1,26 @@
+# Local library implementation plan
+
+- [x] 1. Inspect storage dependencies and source
+  - [x] 1.1 Confirm Dexie and Dexie React hooks are installed
+  - [x] 1.2 Inspect the implemented database and library flow
+- [x] 2. Specify local-library requirements and design
+  - [x] 2.1 Write EARS criteria for import, browse, offline access, corruption, quota, and deletion
+  - [x] 2.2 Document schema, transactions, object-URL lifecycle, and test boundaries
+- [ ] 3. Complete and test persistence (Requirements 1.2, 2.1, 2.4, 3.2)
+  - [x] 3.1 Define versioned Dexie tables and domain types for routines and sessions
+  - [ ] 3.2 Implement migration handling and isolation of malformed records
+  - [ ] 3.3 Test create/read/delete transactions and rollback with an isolated database
+- [ ] 4. Complete safe import (Requirements 1.1–1.5)
+  - [x] 4.1 Accept declared `video/*` files and enforce the implemented 500 MB limit
+  - [ ] 4.2 Validate actual decoding before persistence and narrow/document supported formats
+  - [ ] 4.3 Map decoding, blocked database, and quota errors to specific Spanish recovery UI
+  - [ ] 4.4 Test failed imports, unchanged existing data, and temporary object-URL cleanup
+- [ ] 5. Complete browse, open, and delete (Requirements 2.1–3.4)
+  - [x] 5.1 Build populated and empty library states backed by live IndexedDB queries
+  - [x] 5.2 Pass stable routine identity to practice and play the local Blob through a revoked object URL
+  - [ ] 5.3 Add corrupt-record handling, confirmation for individual deletion, and coordinated cleanup of dependent sessions
+  - [ ] 5.4 Test reload persistence, offline open, cancellation, failure, success, and object-URL release
+- [ ] 6. Complete the quality and storage gate
+  - [x] 6.1 Provide the required quality scripts
+  - [x] 6.2 Run `npm run typecheck`, `npm run lint`, `npm run test`, and `npm run build` successfully
+  - [ ] 6.3 Record browser-storage, quota, corruption, and offline evidence

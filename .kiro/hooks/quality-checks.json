@@ -1,0 +1,47 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "typecheck-after-source-save",
+      "description": "Run the intended TypeScript check after agent source edits.",
+      "trigger": "PostFileSave",
+      "matcher": "^src/.*\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npm run typecheck"
+      },
+      "timeout": 120
+    },
+    {
+      "name": "lint-after-source-save",
+      "description": "Lint after agent JavaScript or TypeScript source edits.",
+      "trigger": "PostFileSave",
+      "matcher": "^src/.*\\.(js|jsx|ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "npm run lint"
+      },
+      "timeout": 120
+    },
+    {
+      "name": "test-after-spec-task",
+      "description": "Run the intended automated test suite after a spec task.",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "command",
+        "command": "npm run test"
+      },
+      "timeout": 300
+    },
+    {
+      "name": "build-after-spec-task",
+      "description": "Build the production bundle after a spec task.",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "command",
+        "command": "npm run build"
+      },
+      "timeout": 300
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# App shell implementation plan
+
+- [x] 1. Inspect the scaffold and installed dependencies
+  - [x] 1.1 Confirm Vite, React, TypeScript, router, PWA and test dependencies
+  - [x] 1.2 Inspect the implemented app-shell behavior
+- [x] 2. Specify app-shell requirements and design
+  - [x] 2.1 Write EARS acceptance criteria for navigation, accessibility, responsiveness, and recovery
+  - [x] 2.2 Document route ownership, error handling, and test boundaries
+- [ ] 3. Complete route composition and layout (Requirements 1.1–1.4)
+  - [x] 3.1 Implement Spanish routes for home, explore, library, practice, progress, profile, settings, and unknown paths
+  - [x] 3.2 Implement responsive sidebar/mobile navigation with active links
+  - [ ] 3.3 Add a skip link, a return-home action to the not-found view, and route/component tests
+  - [ ] 3.4 Add a dedicated summary route if the requirement continues to demand it
+- [ ] 4. Complete responsive and accessible behavior (Requirements 2.1–2.4)
+  - [x] 4.1 Add mobile-first breakpoints down to the declared 320 px minimum
+  - [ ] 4.2 Add verified focus management, reduced-motion handling, and status announcements
+  - [ ] 4.3 Test keyboard operation, 320 px layout, and 200% zoom behavior
+- [ ] 5. Implement global recovery (Requirements 3.1–3.4)
+  - [ ] 5.1 Add connectivity status and a non-destructive error boundary
+  - [ ] 5.2 Add retry and alternate-navigation actions that preserve safe state
+  - [ ] 5.3 Test loading, offline hints, render failure, and recovery
+- [ ] 6. Complete the quality and browser gate
+  - [x] 6.1 Provide `typecheck`, `lint`, `test`, and `build` scripts
+  - [x] 6.2 Run `npm run typecheck`, `npm run lint`, `npm run test`, and `npm run build` successfully
+  - [ ] 6.3 Record browser, keyboard, zoom, reduced-motion, and screen-reader evidence
